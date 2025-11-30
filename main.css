@@ -1,0 +1,390 @@
+/*
+==============
+variables
+==============
+*/
+:root {
+  --primaryclr: #170caad2;
+  --mainblack: #222;
+  --mainwhite: #fff;
+  --offwhite: #f7f7f7;
+  --darkgrey: #afafaf;
+  --maintransition: all 0.3s linear;
+  --mainspacing: 0.2rem;
+}
+/*
+==============
+global styles
+==============
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "fira code", monospace;
+  color: var(--mainblack);
+  background: var(--mainwhite);
+  line-height: 1.5;
+}
+a {
+  text-decoration: none;
+}
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+h1,
+h2,
+h3 {
+  text-transform: capitalize;
+  letter-spacing: var(--mainspacing);
+  margin-bottom: 1.25rem;
+}
+h1 {
+  font-size: 3rem;
+}
+h2 {
+  margin-bottom: 0;
+}
+P {
+  font-weight: 300;
+  font-size: 0.7rem;
+  line-height: 2;
+}
+/* button */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  text-transform: capitalize;
+  border: 3px solid var(--primaryclr);
+  color: var(--primaryclr);
+  margin: 3rem;
+  transition: var(--maintransition);
+}
+.btn:hover {
+  background: var(--primaryclr);
+  color: var(--mainwhite);
+}
+/*
+==============
+main navbar
+==============
+*/
+.main-navbar {
+  background: var(--darkgrey);
+  padding: 0 2rem;
+  list-style-type: none;
+}
+.main-navbar li {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  list-style-type: none;
+}
+.main-navbar a {
+  text-transform: capitalize;
+  display: block;
+  padding: 1rem 0;
+  color: var(--primaryclr);
+  letter-spacing: var(--mainspacing);
+  transition: var(--maintransition);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+.main-navbar a:hover {
+  color: var(--mainblack);
+}
+@media screen and (min-width: 992px) {
+  .main-navbar ul {
+    max-width: 1170px;
+    margin: 0 auto;
+    /* background: var(--mainwhite); */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    place-items: center;
+  }
+}
+/*
+==============
+hero
+==============
+*/
+.hero-header {
+  min-height: 100vh;
+  background: var(--primaryclr);
+  color: var(--mainwhite);
+  display: grid;
+  place-items: center;
+  /* justify-content: center;
+  align-items: center; */
+}
+.hero-banner {
+  /* background: lightblue; */
+  display: grid;
+  justify-content: center;
+  padding: 0 1rem;
+}
+.hero-banner p {
+  width: 80%;
+  max-width: 560px;
+  font-size: 1rem;
+}
+@media screen and (max-width: 600px) {
+  .hero-banner {
+    padding: 0 3rem;
+  }
+}
+@media screen and (min-width: 768px) {
+  .hero-header {
+    background: linear-gradient(rgba(56, 170, 236, 0.75), rgba(0, 0, 0, 0.75)),
+      url(./images/about.jpeg) center/cover no-repeat fixed;
+  }
+  .hero-banner {
+    background: linear-gradient(rgba(0, 0, 0, 0.2));
+  }
+}
+/*
+==============
+cards
+==============
+*/
+.title {
+  text-align: center;
+}
+.cards {
+  padding: 4rem 0;
+}
+.cards-center {
+  width: 80vw;
+  max-width: 1170px;
+  margin: 2rem auto;
+}
+.card {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  margin-bottom: 3rem;
+}
+.card h3 {
+  color: var(--primaryclr);
+}
+.card-info {
+  background: rgb(182, 200, 224);
+  padding: 1rem;
+}
+.card-footer {
+  background: rgb(105, 98, 98);
+  padding: 0.5rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  place-items: center;
+  color: lightskyblue;
+  font-size: 1.2rem;
+}
+/* @media screen and (min-width: 768px) {
+  .cards-center {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .card {
+    margin-bottom: 0;
+  }
+}
+@media screen and (min-width: 1170px) {
+  .cards-center {
+    grid-template-columns: repeat(3, 1fr);
+  }
+} */
+
+/* 
+=====================================
+responsive grid without media query
+======================================
+ */
+/* 1170-(2rem=64px)gap / 3 columns =368px  */
+.cards-center {
+  display: grid;
+  column-gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(276.5px, 1fr));
+}
+/* 1fr was used for the paragraph is responsive and spanning assuming we have more content for 1 than the rest.. for the photo and footer, u can use any unit or auto(which is the best). */
+.card {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+}
+
+/*
+==============
+tiles
+==============
+*/
+.titles {
+  padding: 3rem 0;
+}
+.tiles-title {
+  text-align: center;
+}
+.title-center {
+  width: 90vw;
+  max-width: 1170px;
+  margin: 2rem auto;
+  display: grid;
+  row-gap: 2rem;
+}
+@media screen and (min-width: 768px) {
+  .title-center {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 2rem;
+  }
+}
+@media screen and (min-width: 992px) {
+  .title-center {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media screen and (min-width: 1170px) {
+  .title-center {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 200px);
+    grid-template-areas:
+      "a a a b"
+      "a a a c"
+      "d d d d"
+      "e f f f"
+      "e g h i";
+  }
+  .tiles img {
+    height: 100%;
+  }
+  .tile-1 {
+    grid-area: a;
+  }
+  .tile-2 {
+    grid-area: b;
+  }
+  .tile-3 {
+    grid-area: c;
+  }
+  .tile-4 {
+    grid-area: d;
+  }
+  .tile-5 {
+    grid-area: e;
+  }
+  .tile-6 {
+    grid-area: f;
+  }
+  .tile-7 {
+    grid-area: g;
+  }
+  .tile-8 {
+    grid-area: h;
+  }
+  .tile-9 {
+    grid-area: i;
+  }
+}
+
+/*
+==============
+main
+==============
+*/
+.header {
+  background: var(--primaryclr);
+  color: var(--mainwhite);
+  text-align: center;
+  padding: 0.5rem 0;
+}
+.navbar {
+  background: var(--darkgrey);
+}
+.navbar li {
+  list-style-type: none;
+}
+.navbar a {
+  display: inline-block;
+  text-transform: capitalize;
+  padding: 1rem;
+  letter-spacing: var(--mainspacing);
+  font-size: 1.2rem;
+  color: var(--mainblack);
+  transition: var(--maintransition);
+}
+.navbar:hover {
+  color: var(--mainwhite);
+}
+.main-section {
+  padding: 2rem;
+}
+.main-section p {
+  font-size: 1rem;
+}
+.sidebar {
+  background: lightseagreen;
+  padding: 1rem 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  place-items: center;
+  color: var(--mainwhite);
+  font-size: 1.2rem;
+}
+.footer {
+  background: var(--mainblack);
+  text-align: center;
+  text-transform: capitalize;
+  color: var(--mainwhite);
+  padding: 0.5rem 0;
+}
+.footer p {
+  font-size: 1.2rem;
+}
+.main {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto auto;
+}
+@media screen and (min-width: 768px) {
+  .navbar ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    place-items: center;
+  }
+}
+@media screen and (min-width: 992px) {
+  .main {
+    grid-template-columns: [start] 200px [line-2] 1fr [line-3] 50px [end];
+    grid-template-rows: [start] auto [line-2] 1fr [line-3] auto [end];
+  }
+  .header {
+    grid-column: start/end;
+    grid-row: start/line-2;
+  }
+  .navbar {
+    grid-column: start/line-2;
+    grid-row: line-2/line-3;
+  }
+  .navbar ul {
+    grid-template-columns: 1fr;
+    min-height: 100%;
+  }
+  .content {
+    grid-column: line-2/line-3;
+    grid-row: line-2/line-3;
+  }
+  .sidebar {
+    grid-column: line-3/end;
+    grid-row: line-2/line-3;
+  }
+  .sidebar {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .footer {
+    grid-column: start/end;
+    grid-row: line-3/end;
+  }
+}
